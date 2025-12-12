@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="intro">
+  <h2>Sammlung durchsuchen</h2>
+  <p>
+    Filtern Sie gezielt nach Gattung, Material, Epoche, Herkunft oder Standort. Die
+    Freitextsuche durchsucht Titel, Beschreibungen und Schlagwörter.
+  </p>
+</section>
+
+<section class="filter-panel">
+  <form method="get" class="filter-form">
+    <label>
+      Freitext
+      <input type="text" name="q" placeholder="z. B. Barock, Email, China" value="{{ active_params.get('q', '') }}" />
+    </label>
+    <label>
+      Typ
+      <select name="type">
+        <option value="">Alle</option>
+        {% for option in filter_options.type %}
+        <option value="{{ option }}" {% if active_params.get('type') == option %}selected{% endif %}>{{ option }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>
+      Material
+      <select name="material">
+        <option value="">Alle</option>
+        {% for option in filter_options.material %}
+        <option value="{{ option }}" {% if active_params.get('material') == option %}selected{% endif %}>{{ option }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>
+      Epoche
+      <select name="era">
+        <option value="">Alle</option>
+        {% for option in filter_options.era %}
+        <option value="{{ option }}" {% if active_params.get('era') == option %}selected{% endif %}>{{ option }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>
+      Herkunft
+      <select name="origin">
+        <option value="">Alle</option>
+        {% for option in filter_options.origin %}
+        <option value="{{ option }}" {% if active_params.get('origin') == option %}selected{% endif %}>{{ option }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>
+      Standort
+      <select name="location">
+        <option value="">Alle</option>
+        {% for option in filter_options.location %}
+        <option value="{{ option }}" {% if active_params.get('location') == option %}selected{% endif %}>{{ option }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <div class="filter-actions">
+      <button type="submit">Suchen</button>
+      <a class="reset" href="/">Filter zurücksetzen</a>
+    </div>
+  </form>
+</section>
+
+<section class="results">
+  <div class="results-header">
+    <h3>{{ items|length }} Treffer</h3>
+    <p>API: <code>/api/items{{ request.query_string and '?' + request.query_string.decode('utf-8') }}</code></p>
+  </div>
+  {% if items %}
+  <div class="card-grid">
+    {% for item in items %}
+    <article class="card">
+      <div class="card-thumbnail" aria-hidden="true">
+        <div class="placeholder">{{ item.type }}</div>
+      </div>
+      <div class="card-body">
+        <p class="inventory">{{ item.inventory_number }}</p>
+        <h4><a href="/item/{{ item.id }}">{{ item.title }}</a></h4>
+        <p class="meta">{{ item.type }} · {{ item.era }} · {{ item.origin }}</p>
+        <p class="desc">{{ item.description }}</p>
+        <div class="tags">
+          {% for keyword in item.keywords %}
+          <span class="tag">{{ keyword }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>Keine Treffer. Passen Sie die Filter oder die Suche an.</p>
+  {% endif %}
+</section>
+{% endblock %}

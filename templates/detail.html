@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="detail">
+  <a class="backlink" href="/">← Zurück zur Übersicht</a>
+  <header>
+    <p class="inventory">{{ item.inventory_number }}</p>
+    <h2>{{ item.title }}</h2>
+    <p class="meta">{{ item.type }} · {{ item.era }} · {{ item.origin }}</p>
+  </header>
+  <section class="detail-body">
+    <div class="images">
+      {% for image in item.image_urls %}
+      <div class="image-placeholder">{{ image }}</div>
+      {% endfor %}
+    </div>
+    <div class="fact-list">
+      <dl>
+        <dt>Beschreibung</dt>
+        <dd>{{ item.description }}</dd>
+        <dt>Material</dt>
+        <dd>{{ item.material | join(', ') }}</dd>
+        <dt>Standort</dt>
+        <dd>{{ item.location }}</dd>
+        <dt>Herkunft</dt>
+        <dd>{{ item.origin }}</dd>
+        <dt>Maße</dt>
+        <dd>{{ item.dimensions }}</dd>
+        <dt>Schlagwörter</dt>
+        <dd>
+          <div class="tags">
+            {% for keyword in item.keywords %}
+            <span class="tag">{{ keyword }}</span>
+            {% endfor %}
+          </div>
+        </dd>
+      </dl>
+    </div>
+  </section>
+</article>
+{% endblock %}
