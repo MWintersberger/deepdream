@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GöttwAIg Wunderkammer21</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <div class="branding">
+        <h1>GöttwAIg Wunderkammer21 · Barock Digital</h1>
+        <p class="subtitle">Katalog, Archiv und Suchportal für Bilddaten</p>
+      </div>
+      <nav class="nav">
+        <a href="/">Start</a>
+        <a href="/api/items" target="_blank">API</a>
+      </nav>
+    </header>
+    <main class="page-content">
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="page-footer">
+      <p>Demo-App zur strukturierten Recherche nach Themen, Materialgruppen, Herkunft und Inventarnummern.</p>
+    </footer>
+  </body>
+</html>
